@@ -1,0 +1,34 @@
+<div class="container py-4">
+  <!-- Order Header -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Order</h5>
+    </div>
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <label for="categorySelect" class="form-label">Filter by Category</label>
+          <select
+            id="categorySelect"
+            class="form-select"
+            [value]="selectedCategory()"
+            (change)="onCategoryChange($any($event.target).value)"
+          >
+            <option value="0">All Categories</option>
+            <option value="1">Category 1</option>
+            <option value="2">Category 2</option>
+            <option value="3">Category 3</option>
+          </select>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+          <h4 class="mb-0">
+            Total: <span class="badge bg-success fs-5">{{ totalAmount() }}</span>
+          </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Child Component -->
+  <app-product [categoryId]="selectedCategory()" (totalAmount)="onTotalReceived($event)" />
+</div>
